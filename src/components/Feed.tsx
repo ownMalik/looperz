@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Logo, LogoMark } from "./Logo";
 import { EmbedPlayer, NativePlayer, YouTubePlayer, type FeedItem } from "./players";
 
 const TABS = [
@@ -21,11 +22,14 @@ const BADGE: Record<string, string> = {
 const fmt = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 
 function getVisitor(): string {
-  let id = localStorage.getItem("trendloop_visitor");
+  // Migrate visitors from the old TrendLoop key so their "seen" history (and
+  // the server-side record keyed by this id) carries over to Looperz.
+  let id =
+    localStorage.getItem("looperz_visitor") ?? localStorage.getItem("trendloop_visitor");
   if (!id) {
     id = crypto.randomUUID();
-    localStorage.setItem("trendloop_visitor", id);
   }
+  localStorage.setItem("looperz_visitor", id);
   return id;
 }
 
@@ -168,9 +172,11 @@ export default function Feed() {
   if (!started) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-6 bg-gradient-to-b from-zinc-900 via-black to-black px-6 text-center text-white">
-        <div className="text-5xl font-black tracking-tight">
-          Trend<span className="text-fuchsia-500">Loop</span>
-        </div>
+        <Logo
+          stacked
+          markClassName="h-24 w-24 drop-shadow-[0_0_45px_rgba(217,70,239,0.45)]"
+          textClassName="text-6xl"
+        />
         <p className="max-w-sm text-zinc-300">
           An endless feed of the most-viewed trending videos from YouTube, TikTok, Instagram and
           Facebook. You never see the same video twice.
@@ -189,8 +195,14 @@ export default function Feed() {
   return (
     <div className="relative h-dvh w-full bg-black text-white">
       {/* top bar */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-center gap-2 bg-gradient-to-b from-black/80 to-transparent px-3 pb-6 pt-3">
-        <div className="pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-black/40 p-1 backdrop-blur">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-2 bg-gradient-to-b from-black/80 to-transparent px-3 pb-6 pt-3">
+        <div className="pointer-events-auto flex shrink-0 items-center rounded-full bg-black/40 p-1 backdrop-blur">
+          <LogoMark className="h-6 w-6" />
+          <span className="hidden pl-1.5 pr-1.5 text-base font-black leading-none tracking-tight min-[420px]:inline">
+            looper<span className="text-fuchsia-400">z</span>
+          </span>
+        </div>
+        <div className="pointer-events-auto mx-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-black/40 p-1 backdrop-blur">
           {TABS.map((t) => (
             <button
               key={t.key}

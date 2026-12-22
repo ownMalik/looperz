@@ -3,9 +3,27 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TrendLoop – endless trending videos",
+  title: "Looperz – endless trending videos",
   description:
-    "Endless feed of the most-viewed trending videos from YouTube, TikTok, Instagram and Facebook. Never see the same video twice.",
+    "Looperz is an endless feed of the most-viewed trending videos from YouTube, TikTok, Instagram and Facebook. Never see the same video twice.",
+  applicationName: "Looperz",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.svg",
+  },
+  openGraph: {
+    title: "Looperz – endless trending videos",
+    description:
+      "An endless feed of the most-viewed trending videos from YouTube, TikTok, Instagram and Facebook. Never see the same video twice.",
+    siteName: "Looperz",
+    images: [{ url: "/logo.png", width: 1200, height: 370, alt: "Looperz logo" }],
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {
